@@ -515,10 +515,6 @@ static encoder_video_context_t *encoder_video_init(encoder_context_t *encoder_ct
 
     video_codec_data->codec_context = getLoadLibsInstance()->m_avcodec_alloc_context3(video_codec_data->codec);
 
-    getLoadLibsInstance()->m_avcodec_get_context_defaults3 && getLoadLibsInstance()->m_avcodec_get_context_defaults3(
-        video_codec_data->codec_context,
-        video_codec_data->codec);
-
     if (video_codec_data->codec_context == NULL) {
         fprintf(stderr, "ENCODER: FATAL memory allocation failure (encoder_video_init): %s\n", strerror(errno));
         exit(-1);
@@ -768,7 +764,6 @@ static encoder_audio_context_t *encoder_audio_init(encoder_context_t *encoder_ct
     }
 
     audio_codec_data->codec_context = getLoadLibsInstance()->m_avcodec_alloc_context3(audio_codec_data->codec);
-    getLoadLibsInstance()->m_avcodec_get_context_defaults3 && getLoadLibsInstance()->m_avcodec_get_context_defaults3(audio_codec_data->codec_context, audio_codec_data->codec);
 
     if (audio_codec_data->codec_context == NULL) {
         fprintf(stderr, "ENCODER: FATAL memory allocation failure (encoder_audio_init): %s\n", strerror(errno));
@@ -1974,8 +1969,7 @@ void encoder_close(encoder_context_t *encoder_ctx)
                 enc_video_ctx->flushed_buffers = 1;
             }
 
-            getLoadLibsInstance()->m_avcodec_close(video_codec_data->codec_context);
-            free(video_codec_data->codec_context);
+            getLoadLibsInstance()->m_avcodec_free_context(&video_codec_data->codec_context);
 
             getAvutil()->m_av_dict_free(&(video_codec_data->private_options));
 
@@ -2006,8 +2000,7 @@ void encoder_close(encoder_context_t *encoder_ctx)
         if (audio_codec_data) {
             getLoadLibsInstance()->m_avcodec_flush_buffers(audio_codec_data->codec_context);
 
-            getLoadLibsInstance()->m_avcodec_close(audio_codec_data->codec_context);
-            free(audio_codec_data->codec_context);
+            getLoadLibsInstance()->m_avcodec_free_context(&audio_codec_data->codec_context);
 
             if (audio_codec_data->frame)
                 getAvutil()->m_av_frame_free(&audio_codec_data->frame);
@@ -2092,8 +2085,7 @@ void encoder_video_close(encoder_video_context_t *enc_video_ctx)
                 enc_video_ctx->flushed_buffers = 1;
             }
 
-            getLoadLibsInstance()->m_avcodec_close(video_codec_data->codec_context);
-            free(video_codec_data->codec_context);
+            getLoadLibsInstance()->m_avcodec_free_context(&video_codec_data->codec_context);
 
             getAvutil()->m_av_dict_free(&(video_codec_data->private_options));
 
@@ -2334,10 +2326,6 @@ static encoder_video_context_t *encoder_video_init_vaapi(encoder_context_t *enco
     }
 
     video_codec_data->codec_context = getLoadLibsInstance()->m_avcodec_alloc_context3(video_codec_data->codec);
-
-    getLoadLibsInstance()->m_avcodec_get_context_defaults3 && getLoadLibsInstance()->m_avcodec_get_context_defaults3(
-        video_codec_data->codec_context,
-        video_codec_data->codec);
 
     if (video_codec_data->codec_context == NULL) {
         fprintf(stderr, "ENCODER: FATAL memory allocation failure (e_ncoder_video_init): %s\n", strerror(errno));
