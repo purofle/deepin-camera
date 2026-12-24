@@ -46,6 +46,7 @@
 #include <pciaccess.h>
 
 #include <va/va.h>
+#include <va/va_x11.h>
 
 #include "cameraconfig.h"
 #include "gviewencoder.h"

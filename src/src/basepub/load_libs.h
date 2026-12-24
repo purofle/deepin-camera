@@ -79,7 +79,7 @@ typedef void (*uos_swr_free)(struct SwrContext **s);
 //void sws_freeContext(struct SwsContext *swsContext);
 typedef void (*uos_sws_freeContext)(struct SwsContext *swsContext);
 typedef int (*uos_avcodec_is_open)(AVCodecContext *s);
-typedef int (*uos_av_codec_is_encoder)( AVCodec *codec);
+typedef int (*uos_av_codec_is_encoder)(const AVCodec *codec);
     //----VAAPI------
 typedef int (*uos_av_hwdevice_ctx_create)(AVBufferRef **device_ctx, enum AVHWDeviceType type, const char *device, AVDictionary *opts, int flags);
 typedef AVBufferRef *(*uos_av_hwframe_ctx_alloc)( AVBufferRef *device_ctx );  //AVBufferRef *av_hwframe_ctx_alloc(AVBufferRef *device_ctx);
