@@ -536,18 +536,16 @@ void encoder_muxer_close(encoder_context_t *encoder_ctx)
                     mp4_video_stream = NULL;
                 }
 
-                //if(!!mp4_audio_stream->enc)
-                    //avcodec_free_context(&mp4_audio_stream->enc);
-                if(!!mp4_audio_stream->frame)
-                    getAvutil()->m_av_frame_free(&mp4_audio_stream->frame);
-                if(!!mp4_audio_stream->tmp_frame)
-                    getAvutil()->m_av_frame_free(&mp4_audio_stream->tmp_frame);
-                if(!!mp4_audio_stream->sws_ctx)
-                    getLoadLibsInstance()->m_sws_freeContext(mp4_audio_stream->sws_ctx);
-                if(!!mp4_audio_stream->swr_ctx)
-                    getLoadLibsInstance()->m_swr_free(&mp4_audio_stream->swr_ctx);
-                if(!!mp4_audio_stream)
-                {
+                /* A missing audio API or unsupported configuration leaves a video-only MP4. */
+                if (mp4_audio_stream) {
+                    if (mp4_audio_stream->frame)
+                        getAvutil()->m_av_frame_free(&mp4_audio_stream->frame);
+                    if (mp4_audio_stream->tmp_frame)
+                        getAvutil()->m_av_frame_free(&mp4_audio_stream->tmp_frame);
+                    if (mp4_audio_stream->sws_ctx)
+                        getLoadLibsInstance()->m_sws_freeContext(mp4_audio_stream->sws_ctx);
+                    if (mp4_audio_stream->swr_ctx)
+                        getLoadLibsInstance()->m_swr_free(&mp4_audio_stream->swr_ctx);
                     free(mp4_audio_stream);
                     mp4_audio_stream = NULL;
                 }
